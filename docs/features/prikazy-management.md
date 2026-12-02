@@ -262,6 +262,8 @@ if (isActiveStav(prikaz.Stav_ZP_Naz)) {
 }
 ```
 
+**Cestovní příkaz (CP, INSYZ-96):** INSYZ ho vrací ve stejném seznamu i detailu jako `Druh_ZP = 'C'` se **záporným** `ID_Znackarske_Prikazy` (ID z vlastní tabulky × -1), cíl cesty v `Popis_ZP`, účel v `Poznamka_ZP`. Routy a služby proto ID nesmí omezovat na kladná čísla.
+
 ## 🔍 Filtrování a vyhledávání
 
 ### **Dostupné filtry:**

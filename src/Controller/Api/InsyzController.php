@@ -156,7 +156,8 @@ class InsyzController extends AbstractController
     }
 
 
-    #[Route('/prikaz/{id}', methods: ['GET'], requirements: ['id' => '\d+'])]
+    // Záporné ID = cestovní příkaz (CP) – INSYZ ho posílá z vlastní tabulky jako ID × -1
+    #[Route('/prikaz/{id}', methods: ['GET'], requirements: ['id' => '-?\d+'])]
     public function getPrikaz(int $id, Request $request): JsonResponse
     {
         // Použít Symfony Security
@@ -184,7 +185,7 @@ class InsyzController extends AbstractController
         }
     }
 
-    #[Route('/zp-useky/{id}', methods: ['GET'], requirements: ['id' => '\d+'])]
+    #[Route('/zp-useky/{id}', methods: ['GET'], requirements: ['id' => '-?\d+'])]
     public function getZpUseky(int $id): JsonResponse
     {
         $user = $this->getUser();

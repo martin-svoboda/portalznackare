@@ -34,7 +34,7 @@ class DataEnricherService {
 		$idZpMap = []; // id_zp => stav příkazu
 		foreach ( $prikazy as $prikaz ) {
 			$idZp = (int) ( $prikaz['ID_Znackarske_Prikazy'] ?? 0 );
-			if ( $idZp > 0 ) {
+			if ( $idZp !== 0 ) { // záporné ID = cestovní příkaz (CP)
 				$idZpMap[ $idZp ] = $prikaz['Stav_ZP_Naz'] ?? '';
 			}
 		}
